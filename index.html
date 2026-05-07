@@ -357,6 +357,27 @@
       text-align: center;
       max-width: 680px;
     }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+    .footer-link {
+      font-size: .68rem;
+      font-weight: 700;
+      color: var(--text-3);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      letter-spacing: .03em;
+    }
+    .footer-link:hover { color: var(--accent); }
+    .footer-sep {
+      font-size: .68rem;
+      color: var(--text-4);
+    }
     .footer-copy {
       font-size: .68rem;
       font-weight: 700;
@@ -407,13 +428,6 @@
 
   <main class="page">
 
-    <!-- Badge -->
-    <div class="badge" aria-label="Aula exclusiva e gratuita">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
-      </svg>
-      Aula Exclusiva
-    </div>
 
     <!-- Headline -->
     <div class="headline-wrap">
@@ -452,7 +466,7 @@
       <div class="expert-text">
         <h3 id="expert-name" class="expert-name">Murilo Herbst | Personal Trainer especializado em treinamento feminino</h3>
         <p class="expert-bio">
-          Murilo Herbst é Personal Trainer formado em Educação Física pela FMU e está concluindo a graduação em Nutrição, com mais de 10 anos de experiência prática em treinamento feminino. Ao longo da carreira, desenvolveu a Sequência Ativadora — <strong>um método de treino já aplicado em mais de 1.000 alunas em todo o Brasil</strong> — que combina estudos recentes de hipertrofia regional, biomecânica e fisiologia do exercício com a observação prática diária em academia.
+          Murilo Herbst é Personal Trainer (CREF 147533-G/SP) formado em Educação Física pela FMU e está concluindo a graduação em Nutrição, com mais de 10 anos de experiência prática em treinamento feminino. Ao longo da carreira, desenvolveu a Sequência Ativadora — <strong>um método de treino já aplicado em mais de 1.000 alunas em todo o Brasil</strong> — que combina estudos recentes de hipertrofia regional, biomecânica e fisiologia do exercício com a observação prática diária em academia.
           <em>Sua abordagem o posiciona como uma referência brasileira em treinamento de glúteo baseado em ativação muscular e hipertrofia regional aplicada.</em>
         </p>
       </div>
@@ -478,7 +492,7 @@
           </div>
           <div class="bullet-text-wrap">
             <p class="bullet-title">Como saber se o glúteo está inibido</p>
-            <p class="bullet-text">Um teste de 10 segundos com uma precisão assustadora para saber se o glúteo está travado de crescer ou não.</p>
+            <p class="bullet-text">Um teste de 10 segundos para saber se o glúteo está travado de crescer ou não.</p>
           </div>
         </li>
 
@@ -525,6 +539,13 @@
 
   <footer class="site-footer" role="contentinfo">
     <div class="footer-inner">
+      <nav class="footer-links" aria-label="Links legais">
+        <a href="privacidade.html" class="footer-link">Política de Privacidade</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="termos.html" class="footer-link">Termos de Uso</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="mailto:[SEU EMAIL]" class="footer-link">Contato</a>
+      </nav>
       <p class="footer-disclaimer">
         Este site não é afiliado, associado, patrocinado ou endossado pelo Facebook, Instagram, Meta Platforms Inc., Google LLC, YouTube, TikTok ou qualquer outra plataforma de mídia social. Os nomes e logotipos dessas empresas são marcas registradas de seus respectivos proprietários.
       </p>
@@ -532,7 +553,7 @@
         Os resultados apresentados são individuais e podem variar de pessoa para pessoa, dependendo de fatores como histórico de treino, alimentação, descanso, genética e disciplina na execução do método. Este conteúdo tem caráter exclusivamente educacional e não substitui orientação médica, fisioterapêutica ou nutricional individualizada. Consulte um profissional de saúde antes de iniciar qualquer programa de exercícios.
       </p>
       <p class="footer-copy">
-        &copy; 2026 Murilo Personal &mdash; Todos os direitos reservados.
+        &copy; 2026 Murilo Personal &mdash; CNPJ: [SEU CNPJ] &mdash; Todos os direitos reservados.
       </p>
     </div>
   </footer>
