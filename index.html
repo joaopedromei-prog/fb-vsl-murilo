@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula Exclusiva — Método de Ativação para Treino de Glúteo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- VTurb player preload (performance) -->
+  <script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
+  <link rel="preload" href="https://scripts.converteai.net/f901d856-8c9b-4e04-8c81-48e3fb975062/players/69fbe2b7c193621d94551d0f/v4/player.js" as="script">
+  <link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">
+  <link rel="preload" href="https://cdn.converteai.net/f901d856-8c9b-4e04-8c81-48e3fb975062/69f5576d98cd2fcdcb36fb6f/main.m3u8" as="fetch">
+  <link rel="dns-prefetch" href="https://cdn.converteai.net">
+  <link rel="dns-prefetch" href="https://scripts.converteai.net">
+  <link rel="dns-prefetch" href="https://images.converteai.net">
+  <link rel="dns-prefetch" href="https://api.vturb.com.br">
+
+  <style>
+    /* ── Reset ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Design tokens ─────────────────────────────────────── */
+    :root {
+      --bg:           #FFFFFF;
+      --bg-card:      #F8F5F2;
+      --bg-card-2:    #F0EAE3;
+      --accent:       #D9581A;
+      --accent-light: #F08040;
+      --text-1:       #0F172A;
+      --text-2:       #1E293B;
+      --text-3:       #475569;
+      --text-4:       #94A3B8;
+      --border:       #E5DDD5;
+      --border-soft:  #EDE6DF;
+      --radius-card:  18px;
+      --radius-video: 14px;
+    }
+
+    /* ── Base ───────────────────────────────────────────────── */
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      font-family: 'Nunito', sans-serif;
+      color: var(--text-2);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* ── Layout wrapper ────────────────────────────────────── */
+    .page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 980px;
+      padding: 48px 20px 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 64px;
+    }
+
+    /* ── Badge ─────────────────────────────────────────────── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(217,88,26,.07);
+      border: 1px solid rgba(217,88,26,.22);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .badge svg { flex-shrink: 0; }
+
+    /* ── Headline ───────────────────────────────────────────── */
+    .headline-wrap {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      max-width: 780px;
+    }
+
+    h1 {
+      font-weight: 900;
+      font-size: clamp(1.45rem, 4.5vw, 2.35rem);
+      line-height: 1.28;
+      letter-spacing: -.01em;
+      color: var(--text-1);
+      max-width: 720px;
+      text-wrap: balance;
+    }
+
+    h1 .highlight {
+      color: var(--text-1);
+    }
+
+    /* ── Divider ────────────────────────────────────────────── */
+    .divider {
+      width: 64px;
+      height: 3px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent-light), var(--accent));
+      opacity: .7;
+    }
+
+    /* ── Video card ─────────────────────────────────────────── */
+    .video-section {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .video-card {
+      width: 100%;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow:
+        0 1px 3px rgba(0,0,0,.06),
+        0 8px 32px rgba(0,0,0,.07);
+    }
+
+    .video-inner {
+      position: relative;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+
+    .video-inner iframe,
+    .video-inner vturb-smartplayer {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    /* ── Expert ─────────────────────────────────────────────── */
+    .expert-compact {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 32px;
+      padding: 8px 4px 0;
+    }
+
+    .expert-photo-wrap {
+      flex-shrink: 0;
+      width: 300px;
+    }
+
+    .expert-photo {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .expert-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+      padding-top: 4px;
+    }
+
+    .expert-name {
+      font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+      font-weight: 900;
+      color: var(--text-1);
+      line-height: 1.25;
+      text-align: left;
+    }
+
+    .expert-bio {
+      font-size: .98rem;
+      font-weight: 500;
+      color: var(--text-3);
+      line-height: 1.65;
+      text-align: left;
+    }
+
+    .expert-bio strong {
+      font-weight: 800;
+      color: var(--text-2);
+    }
+
+    .expert-bio em {
+      font-style: italic;
+      color: var(--text-3);
+      display: block;
+      margin-top: 10px;
+    }
+
+    /* ── Bullets section ────────────────────────────────────── */
+    .bullets-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding-top: 20px;
+    }
+
+    .bullets-heading {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .bullets-rule {
+      width: 56px;
+      height: 3px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent-light), var(--accent));
+    }
+
+    .bullets-title {
+      font-size: clamp(1.4rem, 3.6vw, 1.85rem);
+      font-weight: 900;
+      line-height: 1.2;
+      text-align: left;
+      color: var(--text-1);
+    }
+
+    .bullets-grid {
+      list-style: none;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .bullet {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bullet-image-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      box-shadow: 0 2px 12px rgba(0,0,0,.07);
+    }
+
+    .bullet-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bullet-image-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-4);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .bullet-number {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-light), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: .9rem;
+      font-weight: 900;
+      box-shadow: 0 0 0 2px rgba(255,255,255,.8), 0 3px 10px rgba(217,88,26,.35);
+      z-index: 2;
+    }
+
+    .bullet-text-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0 2px;
+    }
+
+    .bullet-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--text-1);
+      line-height: 1.25;
+    }
+
+    .bullet-text {
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--text-3);
+      line-height: 1.55;
+    }
+
+    /* ── Footer ─────────────────────────────────────────────── */
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      border-top: 1px solid var(--border-soft);
+      padding: 56px 20px 40px;
+      margin-top: 32px;
+    }
+    .footer-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-disclaimer {
+      font-size: .68rem;
+      line-height: 1.65;
+      color: var(--text-4);
+      text-align: center;
+      max-width: 680px;
+    }
+    .footer-copy {
+      font-size: .68rem;
+      font-weight: 700;
+      color: var(--text-4);
+      letter-spacing: .04em;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    /* ── Responsive ─────────────────────────────────────────── */
+    @media (max-width: 860px) {
+      .bullets-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    }
+
+    @media (max-width: 720px) {
+      .expert-compact {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        max-width: 560px;
+      }
+      .expert-photo-wrap { width: 280px; }
+      .expert-text { padding-top: 0; }
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.45rem;
+        line-height: 1.32;
+        text-wrap: pretty;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page { padding: 36px 16px 72px; gap: 48px; }
+      .bullets-grid { grid-template-columns: 1fr; gap: 18px; }
+      .bullet-image-wrap { max-width: 320px; margin: 0 auto; width: 100%; }
+      .bullet-text-wrap { text-align: center; }
+      h1 { font-size: 1.35rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page">
+
+    <!-- Badge -->
+    <div class="badge" aria-label="Aula exclusiva e gratuita">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+      </svg>
+      Aula Exclusiva
+    </div>
+
+    <!-- Headline -->
+    <div class="headline-wrap">
+      <h1>
+        Como Brasileiras Comuns Estão Aplicando Uma <span class="highlight">"Sequência&nbsp;Ativadora"</span> Para Acelerar o Desenvolvimento Natural do <span class="highlight">Glúteo</span> Em Treinos Curtos
+      </h1>
+      <div class="divider" aria-hidden="true"></div>
+    </div>
+
+    <!-- Video -->
+    <div class="video-section" role="region" aria-label="Vídeo da aula exclusiva">
+      <div class="video-card">
+        <div class="video-inner">
+          <vturb-smartplayer id="vid-69fbe2b7c193621d94551d0f" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"></vturb-smartplayer>
+          <script type="text/javascript">
+            var s=document.createElement("script");
+            s.src="https://scripts.converteai.net/f901d856-8c9b-4e04-8c81-48e3fb975062/players/69fbe2b7c193621d94551d0f/v4/player.js",
+            s.async=!0,document.head.appendChild(s);
+          </script>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expert -->
+    <section class="expert-compact" aria-labelledby="expert-name">
+      <div class="expert-photo-wrap">
+        <img
+          src="muriloperfil.png"
+          alt="Murilo Herbst, Personal Trainer especializado em treinamento feminino"
+          class="expert-photo"
+          loading="lazy"
+          width="1080"
+          height="1440"
+        />
+      </div>
+      <div class="expert-text">
+        <h3 id="expert-name" class="expert-name">Murilo Herbst | Personal Trainer especializado em treinamento feminino</h3>
+        <p class="expert-bio">
+          Murilo Herbst é Personal Trainer formado em Educação Física pela FMU e está concluindo a graduação em Nutrição, com mais de 10 anos de experiência prática em treinamento feminino. Ao longo da carreira, desenvolveu a Sequência Ativadora — <strong>um método de treino já aplicado em mais de 1.000 alunas em todo o Brasil</strong> — que combina estudos recentes de hipertrofia regional, biomecânica e fisiologia do exercício com a observação prática diária em academia.
+          <em>Sua abordagem o posiciona como uma referência brasileira em treinamento de glúteo baseado em ativação muscular e hipertrofia regional aplicada.</em>
+        </p>
+      </div>
+    </section>
+
+    <!-- Bullets section -->
+    <section class="bullets-section" aria-labelledby="bullets-title">
+
+      <div class="bullets-heading">
+        <div class="bullets-rule" aria-hidden="true"></div>
+        <h2 id="bullets-title" class="bullets-title">
+          Nessa aula você vai descobrir:
+        </h2>
+      </div>
+
+      <ul class="bullets-grid">
+
+        <li class="bullet">
+          <div class="bullet-image-wrap">
+            <span class="bullet-number" aria-hidden="true">1</span>
+            <img src="new1.jpeg" alt="Demonstração do teste prático de ativação do glúteo" class="bullet-image" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="bullet-image-placeholder" style="display:none;">Imagem 1</span>
+          </div>
+          <div class="bullet-text-wrap">
+            <p class="bullet-title">Como saber se o glúteo está inibido</p>
+            <p class="bullet-text">Um teste de 10 segundos com uma precisão assustadora para saber se o glúteo está travado de crescer ou não.</p>
+          </div>
+        </li>
+
+        <li class="bullet">
+          <div class="bullet-image-wrap">
+            <span class="bullet-number" aria-hidden="true">2</span>
+            <img src="new2.jpeg" alt="Mulher avaliando exercícios em uma academia" class="bullet-image" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="bullet-image-placeholder" style="display:none;">Imagem 2</span>
+          </div>
+          <div class="bullet-text-wrap">
+            <p class="bullet-title">Os 3 erros mais comuns que muita gente comete</p>
+            <p class="bullet-text">Esses erros na escolha de exercícios e na ordem de execução podem limitar o desenvolvimento muscular.</p>
+          </div>
+        </li>
+
+        <li class="bullet">
+          <div class="bullet-image-wrap">
+            <span class="bullet-number" aria-hidden="true">4</span>
+            <img src="new3.jpeg" alt="Exercício de pré-ativação muscular com miniband" class="bullet-image" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="bullet-image-placeholder" style="display:none;">Imagem 3</span>
+          </div>
+          <div class="bullet-text-wrap">
+            <p class="bullet-title">O Protocolo de Pré-Ativação</p>
+            <p class="bullet-text">Como preparar o glúteo antes do treino para que cada exercício direcione o estímulo ao músculo certo, mesmo em rotinas curtas.</p>
+          </div>
+        </li>
+
+        <li class="bullet">
+          <div class="bullet-image-wrap">
+            <span class="bullet-number" aria-hidden="true">3</span>
+            <img src="new4.jpeg" alt="Execução técnica precisa de exercício para glúteo" class="bullet-image" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="bullet-image-placeholder" style="display:none;">Imagem 4</span>
+          </div>
+          <div class="bullet-text-wrap">
+            <p class="bullet-title">A Sequência Ativadora</p>
+            <p class="bullet-text">Os 4 movimentos que, aplicados na ordem certa, estimulam todas as porções do glúteo de forma organizada.</p>
+          </div>
+        </li>
+
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-disclaimer">
+        Este site não é afiliado, associado, patrocinado ou endossado pelo Facebook, Instagram, Meta Platforms Inc., Google LLC, YouTube, TikTok ou qualquer outra plataforma de mídia social. Os nomes e logotipos dessas empresas são marcas registradas de seus respectivos proprietários.
+      </p>
+      <p class="footer-disclaimer">
+        Os resultados apresentados são individuais e podem variar de pessoa para pessoa, dependendo de fatores como histórico de treino, alimentação, descanso, genética e disciplina na execução do método. Este conteúdo tem caráter exclusivamente educacional e não substitui orientação médica, fisioterapêutica ou nutricional individualizada. Consulte um profissional de saúde antes de iniciar qualquer programa de exercícios.
+      </p>
+      <p class="footer-copy">
+        &copy; 2026 Murilo Personal &mdash; Todos os direitos reservados.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
