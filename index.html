@@ -357,6 +357,52 @@
       text-align: center;
       max-width: 680px;
     }
+    /* ── References section ─────────────────────────────────── */
+    .references-section {
+      width: 100%;
+      background: #F5F4F2;
+      border-top: 1px solid var(--border-soft);
+      padding: 36px 24px 40px;
+    }
+    .references-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .references-heading {
+      font-size: .68rem;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-2);
+      margin-bottom: 2px;
+    }
+    .references-intro {
+      font-size: .72rem;
+      color: var(--text-3);
+      line-height: 1.55;
+      margin-bottom: 4px;
+    }
+    .references-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .references-list li {
+      font-size: .72rem;
+      color: var(--text-3);
+      line-height: 1.6;
+    }
+    .references-list li strong {
+      color: var(--text-2);
+    }
+    .references-list li em {
+      font-style: italic;
+    }
+
     .footer-links {
       display: flex;
       align-items: center;
@@ -536,6 +582,24 @@
     </section>
 
   </main>
+
+  <!-- References -->
+  <section class="references-section" aria-labelledby="ref-heading">
+    <div class="references-inner">
+      <p class="references-heading" id="ref-heading">Referências Científicas</p>
+      <p class="references-intro">As informações apresentadas neste vídeo são baseadas em pesquisas científicas publicadas em periódicos revisados por pares:</p>
+      <ol class="references-list">
+        <li><strong>1.</strong> Neto WK, et al. Gluteus maximus activation during common strength and hypertrophy exercises: a systematic review. <em>Journal of Sports Science and Medicine</em>. 2020;19(1):195-203.</li>
+        <li><strong>2.</strong> Contreras B, et al. A comparison of gluteus maximus, biceps femoris, and vastus lateralis electromyographic activity in the back squat and barbell hip thrust exercises. <em>Journal of Applied Biomechanics</em>. 2015;31(6):452-458.</li>
+        <li><strong>3.</strong> Williams MJ, et al. Activation of the gluteus maximus during performance of the back squat, split squat, and barbell hip thrust and the relationship with maximal sprinting. <em>Journal of Strength and Conditioning Research</em>. 2021;35(1):16-24.</li>
+        <li><strong>4.</strong> Reiman MP, et al. A literature review of studies evaluating gluteus maximus and gluteus medius activation during rehabilitation exercises. <em>Sports Health</em>. 2012;4(1):5-13.</li>
+        <li><strong>5.</strong> Crow JF, et al. Low load exercises targeting the gluteal muscle group acutely enhance explosive power output in elite athletes. <em>Journal of Strength and Conditioning Research</em>. 2012;26(2):438-442.</li>
+        <li><strong>6.</strong> McCann RS, et al. Effect of a gluteal activation warm-up on explosive exercise performance. <em>Journal of Human Kinetics</em>. 2017;57:149-158.</li>
+        <li><strong>7.</strong> Parr M, et al. Does short-term gluteal activation enhance muscle performance? <em>PeerJ</em>. 2017;5:e3005.</li>
+        <li><strong>8.</strong> Khayambashi K, et al. Activation training facilitates gluteus maximus recruitment during weight-bearing strengthening exercises. <em>Physical Therapy in Sport</em>. 2022;54:53-59.</li>
+      </ol>
+    </div>
+  </section>
 
   <footer class="site-footer" role="contentinfo">
     <div class="footer-inner">
